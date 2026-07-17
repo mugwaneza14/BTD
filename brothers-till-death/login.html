@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("btd_theme") || "light");</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brothers Till Death | Login</title>
+    <meta name="description" content="Log in to your Brothers Till Death account to connect with your brothers.">
+    <meta name="keywords" content="Brothers Till Death login, BTD sign in">
+    <meta property="og:title" content="Brothers Till Death">
+    <meta property="og:description" content="Log in to your Brothers Till Death account to connect with your brothers.">
+    <meta property="og:image" content="images/logo.jpeg">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="images/logo.jpeg" type="image/jpeg">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/priston.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1f4e79">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="BTD">
+    <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SportsOrganization",
+      "name": "Brothers Till Death",
+      "alternateName": "BTD",
+      "url": "https://www.brotherstilldeath.com/",
+      "logo": "https://www.brotherstilldeath.com/images/logo.jpeg",
+      "sport": "Football",
+      "description": "Brothers Till Death (BTD) is a brotherhood united by football in Kigali, Rwanda.",
+      "address": { "@type": "PostalAddress", "addressLocality": "Kigali", "addressCountry": "RW" }
+    }
+    </script>
+</head>
+<body>
+    <script src="js/splash.js"></script>
+
+    <nav>
+        <div class="logo-sec">
+            <img src="po.jpeg" alt="Brothers Till Death logo">
+            <h1>The Brothers Till Die</h1>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="chat.html">Chat</a></li>
+            <li><a href="registration.html">Register</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+        <button class="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <div class="booking-section">
+
+        <div class="booking-visual reveal">
+            <img src="po.jpeg" alt="Football team on the pitch">
+            <div class="overlay-text">
+                <h2>Welcome Back</h2>
+                <p>Log in to chat with your brothers and stay up to date with club news.</p>
+            </div>
+        </div>
+
+        <div class="form reveal">
+
+            <div class="auth-tabs">
+                <a href="registration.html">Register</a>
+                <a href="login.html" class="active">Login</a>
+            </div>
+
+            <div class="success-banner"></div>
+
+            <form id="loginForm" novalidate>
+
+                <div class="form-group">
+                    <label for="loginIdentifier">Email or Phone Number</label>
+                    <input type="text" id="loginIdentifier" name="identifier" placeholder="e.g. name@example.com or 0783 954 493">
+                    <span class="error-msg">Please enter your email or phone number.</span>
+                </div>
+
+                <div class="form-group password-wrap">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" name="password" placeholder="Enter your password">
+                    <button type="button" class="toggle-pw" data-target="loginPassword">👁</button>
+                    <span class="error-msg">Please enter your password.</span>
+                </div>
+
+                <button type="submit" id="loginSubmitBtn">Log In</button>
+            </form>
+
+            <div class="form-footer-link">
+                Don't have an account? <a href="registration.html">Register here</a>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>The Brothers Till Die</h3>
+                <p>A brotherhood united by football — we build each other up and keep our brotherhood alive.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="chat.html">Chat</a></li>
+                    <li><a href="registration.html">Register</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <p>Contact: +250 783 954 493</p>
+                <p>Email: info@brotherstilldeath.com</p>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">X (Twitter)</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; <span id="currentYear">2026</span>The Brothers Till Die. All rights reserved.
+        </div>
+    </footer>
+
+    <button class="back-to-top" aria-label="Back to top">&uarr;</button>
+
+    <script src="js/main.js"></script>
+    <script src="js/translate.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/pwa.js"></script>
+    <script src="js/priston-ai.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

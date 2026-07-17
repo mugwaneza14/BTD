@@ -1,0 +1,17 @@
+{
+  "name": "Brothers Till Death",
+  "short_name": "BTD",
+  "description": "Brothers Till Death (BTD) — a brotherhood united by football. Training, matches, chat, gallery and news, all in one app.",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0d1b2a",
+  "theme_color": "#1f4e79",
+  "lang": "en",
+  "icons": [
+    { "src": "images/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "images/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "images/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

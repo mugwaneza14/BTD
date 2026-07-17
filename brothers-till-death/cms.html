@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("btd_theme") || "light");</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Brothers Till Die | Admin CMS</title>
+    <meta name="description" content="Brothers Till Death admin dashboard — manage news, photos, chat and members.">
+    <meta name="keywords" content="Brothers Till Death admin, BTD CMS">
+    <meta property="og:title" content="Brothers Till Death">
+    <meta property="og:description" content="Brothers Till Death admin dashboard — manage news, photos, chat and members.">
+    <meta property="og:image" content="images/logo.jpeg">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="images/logo.jpeg" type="image/jpeg">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cms.css">
+    <link rel="stylesheet" href="css/priston.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1f4e79">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="BTD">
+    <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SportsOrganization",
+      "name": "Brothers Till Death",
+      "alternateName": "BTD",
+      "url": "https://www.brotherstilldeath.com/",
+      "logo": "https://www.brotherstilldeath.com/images/logo.jpeg",
+      "sport": "Football",
+      "description": "Brothers Till Death (BTD) is a brotherhood united by football in Kigali, Rwanda.",
+      "address": { "@type": "PostalAddress", "addressLocality": "Kigali", "addressCountry": "RW" }
+    }
+    </script>
+</head>
+<body>
+    <script src="js/splash.js"></script>
+
+    <nav>
+        <div class="logo-sec">
+            <img src="po.jpeg" alt="The Brothers Till Die logo">
+            <h1>Brothers Till Death</h1>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="chat.html">Chat</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+        <button class="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- ===== Shown only if the visitor is NOT a logged-in admin ===== -->
+    <div class="cms-guard-message" id="cmsGuardMessage" style="display:none">
+        <h2 style="color:var(--primary-dark);margin-bottom:12px">🔒 This page is for Admins only</h2>
+        <p class="muted" id="cmsGuardText">You need to log in as admin to view the CMS Dashboard.</p>
+        <button class="primary" style="margin-top:18px" onclick="window.location.href='login.html'">Log In</button>
+    </div>
+
+    <!-- ===== CMS Dashboard (only rendered for logged-in admins) ===== -->
+    <div class="cms-wrap" id="cmsDashboard" style="display:none">
+
+        <div class="cms-card cms-header-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+                <div>
+                    <h2 style="color:var(--primary-dark)">⚙️ Admin CMS Dashboard</h2>
+                    <p class="muted" style="margin-top:4px">Manage news, photos/videos, the members shown on Home, chat, and site members.</p>
+                </div>
+                <button class="secondary" onclick="cmsRefreshAll()">🔄 Refresh All</button>
+            </div>
+        </div>
+
+        <div class="cms-tabs">
+            <button class="cms-tab active" onclick="showCmsTab('tab-news')" id="ctab-news">📢 News (Home)</button>
+            <button class="cms-tab" onclick="showCmsTab('tab-gallery')" id="ctab-gallery">🖼️ Gallery</button>
+            <button class="cms-tab" onclick="showCmsTab('tab-showcase')" id="ctab-showcase">🫂 Members (Home)</button>
+            <button class="cms-tab" onclick="showCmsTab('tab-chat')" id="ctab-chat">💬 Chat</button>
+            <button class="cms-tab" onclick="showCmsTab('tab-members')" id="ctab-members">👥 Members</button>
+        </div>
+
+        <!-- ============ TAB: NEWS / ANNOUNCEMENTS (Home Content) ============ -->
+        <div id="tab-news" class="cms-panel active">
+            <div class="cms-card">
+                <h3 style="color:var(--primary-dark);margin-bottom:14px">✍️ Write News</h3>
+                <label class="muted" style="display:block;margin-bottom:6px">Title</label>
+                <input type="text" id="newsTitleInput" placeholder="E.g. Training on Saturday..." style="width:100%;padding:10px 14px;border-radius:8px;border:1.5px solid #dfe3e0;margin-bottom:14px">
+
+                <label class="muted" style="display:block;margin-bottom:6px">Message</label>
+                <div class="cms-toolbar">
+                    <button type="button" onclick="cmsExecCmd('bold')"><b>B</b></button>
+                    <button type="button" onclick="cmsExecCmd('italic')"><i>I</i></button>
+                    <button type="button" onclick="cmsExecCmd('underline')"><u>U</u></button>
+                    <input type="color" id="newsColorPicker" value="#10161b" oninput="cmsApplyColor(this.value)" title="Text color">
+                    <button type="button" onclick="document.getElementById('newsImgPicker').click()">📷 Photo</button>
+                    <input type="file" id="newsImgPicker" accept="image/*" hidden onchange="cmsInsertMedia(this,'image')">
+                    <button type="button" onclick="document.getElementById('newsVidPicker').click()">🎥 Video</button>
+                    <input type="file" id="newsVidPicker" accept="video/*" hidden onchange="cmsInsertMedia(this,'video')">
+                </div>
+                <div id="newsBodyEditor" class="cms-editable" contenteditable="true" data-placeholder="Write your message here..."></div>
+
+                <button class="primary" style="margin-top:16px" onclick="cmsPostNews()">📤 Post to Home</button>
+            </div>
+
+            <div class="cms-card">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+                    <h3 style="color:var(--primary-dark)">📋 News Currently on Home</h3>
+                    <button class="cms-danger-btn" onclick="cmsDeleteAllNews()">🗑️ Delete All</button>
+                </div>
+                <div id="newsListBox" class="muted">Loading...</div>
+            </div>
+        </div>
+
+        <!-- ============ TAB: GALLERY ============ -->
+        <div id="tab-gallery" class="cms-panel">
+            <div class="cms-card">
+                <h3 style="color:var(--primary-dark);margin-bottom:14px">➕ Add a Photo or Video</h3>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+                    <input type="file" id="galleryPhotoInput" accept="image/*,video/*" style="flex:1;min-width:200px">
+                    <input type="text" id="galleryCaptionInput" placeholder="Caption (e.g. Match Day)" style="flex:1;min-width:200px;padding:10px 14px;border-radius:8px;border:1.5px solid #dfe3e0">
+                    <select id="galleryCategoryInput" style="padding:10px 14px;border-radius:8px;border:1.5px solid #dfe3e0">
+                        <option value="training">🏃 Training</option>
+                        <option value="matches">⚽ Matches</option>
+                        <option value="brotherhood" selected>🫂 Brotherhood</option>
+                        <option value="events">🎉 Events</option>
+                    </select>
+                    <button class="primary" onclick="cmsAddGalleryPhoto()">Add</button>
+                </div>
+                <p class="muted" style="margin-top:10px;font-size:12.5px">💡 You can upload a photo or video (mp4). The video will play on the Gallery when a visitor clicks it.</p>
+            </div>
+            <div class="cms-card">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+                    <h3 style="color:var(--primary-dark)">🖼️ Amafoto/Videwo yashyizweho na CMS</h3>
+                    <button class="cms-danger-btn" onclick="cmsDeleteAllGalleryPhotos()">🗑️ Delete All</button>
+                </div>
+                <div id="cmsGalleryCount" class="muted" style="margin-bottom:12px">Loading...</div>
+                <div id="cmsGalleryGrid" class="cms-grid"></div>
+            </div>
+        </div>
+
+        <!-- ============ TAB: SHOWCASE (Members on Home) ============ -->
+        <div id="tab-showcase" class="cms-panel">
+            <div class="cms-card">
+                <h3 style="color:var(--primary-dark);margin-bottom:14px">➕ Add a Member (shown on Home)</h3>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+                    <input type="file" id="showcasePhotoInput" accept="image/*" style="flex:1;min-width:180px">
+                    <input type="text" id="showcaseNameInput" placeholder="Name (e.g. Eric N.)" style="flex:1;min-width:180px;padding:10px 14px;border-radius:8px;border:1.5px solid #dfe3e0">
+                    <input type="text" id="showcaseRoleInput" placeholder="Role (e.g. Member / Coach)" style="flex:1;min-width:180px;padding:10px 14px;border-radius:8px;border:1.5px solid #dfe3e0">
+                    <button class="primary" onclick="cmsAddShowcaseMember()">Add</button>
+                </div>
+            </div>
+            <div class="cms-card">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+                    <h3 style="color:var(--primary-dark)">🫂 Members shown on Home</h3>
+                    <button class="cms-danger-btn" onclick="cmsDeleteAllShowcaseMembers()">🗑️ Remove All</button>
+                </div>
+                <div id="cmsShowcaseCount" class="muted" style="margin-bottom:12px">Loading...</div>
+                <div id="cmsShowcaseGrid" class="cms-grid"></div>
+            </div>
+        </div>
+
+        <!-- ============ TAB: CHAT ============ -->
+        <div id="tab-chat" class="cms-panel">
+            <div class="cms-card">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+                    <h3 style="color:var(--primary-dark)">💬 Ibiganiro (Conversations)</h3>
+                    <button class="secondary" onclick="cmsLoadConversations()">🔄 Refresh</button>
+                </div>
+                <div id="cmsConvList" class="muted">Loading...</div>
+            </div>
+            <div class="cms-card" id="cmsConvMessagesCard" style="display:none">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+                    <h3 style="color:var(--primary-dark)" id="cmsConvMessagesTitle">Messages</h3>
+                    <button class="cms-danger-btn" onclick="cmsDeleteWholeConversation()">🗑️ Delete Whole Conversation</button>
+                </div>
+                <div id="cmsConvMessagesList"></div>
+            </div>
+        </div>
+
+        <!-- ============ TAB: MEMBERS ============ -->
+        <div id="tab-members" class="cms-panel">
+            <div class="cms-card">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+                    <h3 style="color:var(--primary-dark)">👥 Abanyamuryango Biyandikishije</h3>
+                    <button class="secondary" onclick="cmsLoadMembers()">🔄 Refresh</button>
+                </div>
+                <div id="cmsMembersCount" class="muted" style="margin-bottom:12px">Loading...</div>
+                <div style="overflow-x:auto">
+                    <table class="cms-table">
+                        <thead>
+                            <tr><th>Name</th><th>Email</th><th>Phone</th><th>Status</th><th></th></tr>
+                        </thead>
+                        <tbody id="cmsMembersTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/translate.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/pwa.js"></script>
+    <script src="js/priston-ai.js"></script>
+    <script src="js/cms.js"></script>
+</body>
+</html>

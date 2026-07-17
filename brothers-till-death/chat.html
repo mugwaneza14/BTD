@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("btd_theme") || "light");</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brothers Till Death | Chat</title>
+    <meta name="description" content="The Brothers Till Death team chat — connect with your brothers in real time.">
+    <meta name="keywords" content="The Brothers Till Die chat, BTD team chat">
+    <meta property="og:title" content="Brothers Till Death">
+    <meta property="og:description" content="The Brothers Till Death team chat — connect with your brothers in real time.">
+    <meta property="og:image" content="images/logo.jpeg">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="po.jpeg" type="image/jpeg">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/priston.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1f4e79">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="BTD">
+    <link rel="icon" href="po.jpeg" sizes="32x32" type="image/png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SportsOrganization",
+      "name": "Brothers Till Death",
+      "alternateName": "BTD",
+      "url": "https://www.brotherstilldeath.com/",
+      "logo": "https://www.brotherstilldeath.com/images/po.jpeg",
+      "sport": "Football",
+      "description": "Brothers Till Death (BTD) is a brotherhood united by football in Kigali, Rwanda.",
+      "address": { "@type": "PostalAddress", "addressLocality": "Kigali", "addressCountry": "RW" }
+    }
+    </script>
+</head>
+<body>
+    <script src="po.jpeg"></script>
+
+    <nav>
+        <div class="logo-sec">
+            <img src="po.jpeg" alt="The Brothers Till Die">
+            <h1>Brothers Till Death</h1>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="chat.html">Chat</a></li>
+            <li><a href="registration.html">Register</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+        <button class="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <div class="chat-wrapper">
+
+        <!-- ===== SIDEBAR : contact / conversation list ===== -->
+        <aside class="chat-sidebar" id="chatSidebar">
+            <div class="chat-sidebar-header">
+                <div class="chat-my-profile" id="myProfileBtn">
+                    <img class="chat-avatar" id="myAvatarImg" src="" alt="Your profile picture">
+                    <div class="name" id="myNameLabel">You
+                        <small>Tap to edit your profile</small>
+                    </div>
+                </div>
+                <button class="icon-btn" id="logoutChatBtn" title="Log out">⏻</button>
+            </div>
+
+            <div class="chat-search">
+                <input type="text" id="chatSearchInput" placeholder="🔍 Search brothers...">
+            </div>
+
+            <div class="chat-list" id="chatList"><!-- rendered by chat.js --></div>
+        </aside>
+
+        <!-- ===== MAIN chat window ===== -->
+        <main class="chat-main">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <button class="icon-btn chat-back-btn" id="chatBackBtn">&larr;</button>
+                    <img class="chat-avatar sm" id="activeAvatarImg" src="" alt="">
+                    <div>
+                        <div class="cname" id="activeChatName">Team Group Chat</div>
+                        <div class="status" id="activeChatStatus">all members</div>
+                    </div>
+                </div>
+                <div class="chat-header-actions">
+                    <button class="icon-btn" title="More">⋮</button>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chatMessages"><!-- rendered by chat.js --></div>
+            <div class="typing-indicator" id="typingIndicator"></div>
+
+            <div class="attach-preview" id="attachPreview">
+                <img id="attachImgPreview" style="display:none">
+                <video id="attachVideoPreview" style="display:none" muted></video>
+                <span id="attachFileName"></span>
+                <button class="remove-attach" id="removeAttachBtn" title="Remove">&times;</button>
+            </div>
+
+            <div class="recording-indicator" id="recordingIndicator">
+                <span class="rec-dot"></span> Recording voice message... <span id="recordingTimer">0:00</span>
+                <button class="rec-cancel" id="recCancelBtn">Cancel</button>
+                <button class="rec-send" id="recSendBtn">Send ➤</button>
+            </div>
+
+            <div class="chat-input-bar">
+                <button class="icon-btn" id="emojiToggleBtn" title="Emoji">😊</button>
+                <button class="icon-btn" id="attachBtn" title="Send photo or video">📎</button>
+                <input type="file" id="attachInput" accept="image/*,video/*" hidden>
+                <input type="text" id="chatTextInput" placeholder="Type a message...">
+                <button class="icon-btn" id="micBtn" title="Record a voice message">🎙️</button>
+                <button class="send-btn" id="sendBtn" title="Send">➤</button>
+
+                <div class="emoji-picker" id="emojiPicker"><!-- rendered by chat.js --></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ===== Profile picture modal ===== -->
+    <div class="modal-overlay" id="profileModal">
+        <div class="modal-box">
+            <h3>Your Profile</h3>
+            <img class="modal-avatar-preview" id="profileModalPreview" src="" alt="Profile preview">
+            <input type="file" id="profilePicInput" accept="image/*">
+            <div class="form-group" style="text-align:left">
+                <label for="profileNameInput">Display name in chat</label>
+                <input type="text" id="profileNameInput" placeholder="e.g. Fiston M.">
+            </div>
+            <button class="btn-primary" id="saveProfileBtn" style="width:100%">Save</button>
+            <button class="close-modal" id="closeProfileModal">Close</button>
+        </div>
+    </div>
+
+    <button class="back-to-top" aria-label="Back to top">&uarr;</button>
+
+    <script src="js/main.js"></script>
+    <script src="js/translate.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/pwa.js"></script>
+    <script src="js/priston-ai.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+</html>
